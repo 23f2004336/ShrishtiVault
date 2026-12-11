@@ -73,6 +73,10 @@
       "path": "notes/llm/llm-week-11-long-sequences-and-fast-attention.html"
     },
     {
+      "title": "llm week 12 position encoding and length generalization",
+      "path": "notes/llm/llm-week-12-position-encoding-and-length-generalization.html"
+    },
+    {
       "title": "llm week 1  attention and the transformer encoder",
       "path": "notes/llm/llm-week-1_-attention-and-the-transformer-encoder.html"
     },
