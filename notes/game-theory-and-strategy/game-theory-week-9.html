@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Theory – Week 9: Network Effects</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1d2433;--def:#4f46e5;--der:#0d9488;--ex:#d97706;--warn:#e11d48;--line:#dbe3ee;--defbg:#eef0ff;--derbg:#e6f7f4;--exbg:#fff6e5;--warnbg:#ffecef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121722;--card:#1b2231;--ink:#e8ecf4;--line:#2c3649;--defbg:#23275a;--derbg:#12332f;--exbg:#3a2c0e;--warnbg:#3d1620}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0d9488,#4f46e5 55%,#d97706);color:#fff;padding:36px 20px}
+header h1{margin:0 0 6px;font-size:2rem}header p{margin:0;opacity:.94}
+nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto;white-space:nowrap;z-index:5}
+nav a{color:var(--def);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.9rem}nav a:hover{background:var(--defbg)}
+main{max-width:860px;margin:0 auto;padding:12px 16px 60px}
+section{margin-top:34px}
+h2{font-size:1.6rem;margin:0 0 10px;border-bottom:3px solid var(--ex);padding-bottom:6px}
+h3{margin:22px 0 6px;font-size:1.2rem;color:var(--def)}
+.box{border-left:5px solid;border-radius:8px;padding:10px 16px;margin:14px 0}
+.def{background:var(--defbg);border-color:var(--def)}.der{background:var(--derbg);border-color:var(--der)}
+.ex{background:var(--exbg);border-color:var(--ex)}.warn{background:var(--warnbg);border-color:var(--warn)}
+.m{font-family:Cambria,"Times New Roman",serif;font-style:italic;background:var(--card);padding:1px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+.eq{display:block;text-align:center;font-family:Cambria,"Times New Roman",serif;font-size:1.1rem;margin:10px 0;overflow-x:auto;background:var(--card);border-radius:8px;padding:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:12px auto;background:var(--card);display:block;width:max-content;max-width:100%;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 13px;text-align:center}th{background:var(--defbg)}
+td.nash{background:#c8f2e6;color:#073b33;font-weight:700}
+td.bad{background:#ffd9df;color:#5a0b19}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{fill:var(--ink);font-family:inherit;font-size:13px}
+.n{fill:var(--card);stroke:var(--def);stroke-width:2}
+.e{stroke:var(--def);stroke-width:2.2;fill:none}.hi{stroke:#0d9488;stroke-width:4;fill:none}
+.ax{stroke:var(--ink);stroke-width:1.5;fill:none}
+ul,ol{padding-left:22px}li{margin:3px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}summary{cursor:pointer;font-weight:600}
+.cap{font-size:.88rem;opacity:.8;text-align:center;margin:-4px 0 10px}
+.g{color:#0d9488}details p{margin:6px 0}
+</style></head><body>
+<header><h1>Week 9 – Network Effects</h1><p>Game Theory and Strategy · demand for network goods, lock-in, coordination failures, platforms</p></header>
+<nav><a href="#s0">Big picture</a><a href="#s1">Network effects</a><a href="#s2">Modelling</a><a href="#s3">No network</a><a href="#s4">Demand curve</a><a href="#s5">3 equilibria</a><a href="#s6">Welfare</a><a href="#s7">Language game</a><a href="#s9">Lock-in</a><a href="#s10">Coordination</a><a href="#s11">Firm strategy</a><a href="#s12">Platforms</a><a href="#s13">Formulas</a><a href="#s15">Practice</a></nav><main><section id="s0">
+<h2>0. The big picture</h2>
+<p>Until now each game had a fixed payoff table. Week 9 is about a special kind of payoff: <b>what you get depends on how many other people made the same choice as you</b>. Think of WhatsApp. One person on WhatsApp is useless. A billion people on WhatsApp is hard to leave. This is what we study: <b>network effects</b>.</p>
+<svg viewBox="0 0 720 320" role="img" aria-label="Week 9 roadmap"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0d9488"/></marker></defs><rect x="260" y="10" width="200" height="44" rx="9" fill="#fff6e5" stroke="#d97706" stroke-width="2"/><text x="360.0" y="28.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">Network effects</text><text x="360.0" y="44.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">(your payoff rises with others)</text><rect x="20" y="100" width="200" height="56" rx="9" fill="#eef0ff" stroke="#4f46e5" stroke-width="2"/><text x="120.0" y="116.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">ONE network good</text><text x="120.0" y="132.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">demand, equilibria,</text><text x="120.0" y="148.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">welfare (sections 3–7)</text><rect x="260" y="100" width="200" height="56" rx="9" fill="#e6f7f4" stroke="#0d9488" stroke-width="2"/><text x="360.0" y="116.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">TWO rival goods</text><text x="360.0" y="132.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">dynamics (lock-in) and</text><text x="360.0" y="148.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">coordination game (8–10)</text><rect x="500" y="100" width="200" height="56" rx="9" fill="#ffecef" stroke="#e11d48" stroke-width="2"/><text x="600.0" y="116.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">Firms and markets</text><text x="600.0" y="132.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">standards, expectations,</text><text x="600.0" y="148.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">intermediaries (11–12)</text><line x1="360" y1="54" x2="120" y2="100" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="54" x2="360" y2="100" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="54" x2="600" y2="100" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="200" width="200" height="70" rx="9" fill="#eef0ff" stroke="#4f46e5" stroke-width="2"/><text x="120.0" y="223.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">Key result:</text><text x="120.0" y="239.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">3 equilibria, tipping point,</text><text x="120.0" y="255.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">market under-provides</text><rect x="260" y="200" width="200" height="70" rx="9" fill="#e6f7f4" stroke="#0d9488" stroke-width="2"/><text x="360.0" y="223.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">Key result:</text><text x="360.0" y="239.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">one good takes everything,</text><text x="360.0" y="255.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">can be the worse one</text><rect x="500" y="200" width="200" height="70" rx="9" fill="#ffecef" stroke="#e11d48" stroke-width="2"/><text x="600.0" y="223.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">Key result:</text><text x="600.0" y="239.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">expectations are a weapon,</text><text x="600.0" y="255.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">platforms need two sides</text><line x1="120" y1="156" x2="120" y2="200" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="360" y1="156" x2="360" y2="200" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="600" y1="156" x2="600" y2="200" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/></svg>
+<p class="cap">The whole week on one page.</p>
+<div class="box ex"><b>Quick warm-up.</b> The slides ask: what is different between choosing (i) WhatsApp vs Telegram, (ii) macOS vs Windows, (iii) potatoes vs onions? For potatoes you only care about taste and price. For WhatsApp you also care <i>who else is on it</i>. For macOS you care how many <i>apps</i> developers build for it. That "I care about other people's choices" is the entire topic.</div>
+</section>
+
+<section id="s1">
+<h2>1. What are network effects?</h2>
+<div class="box def"><b>Definition (slides 3–4).</b> A product exhibits <b>network effects</b> if each user's payoff is <b>increasing in the number of other users</b> of that product (or of products compatible with it). Basic idea: other things equal, it is better to be connected to a bigger network.</div>
+<p>Where does the benefit come from? The slides give two sources for an instant-messaging app: (1) the ability to <b>interact with other users</b>, (2) the <b>extra features</b> inside the app. Only (1) is a network effect.</p>
+<svg viewBox="0 0 560 250" role="img" aria-label="Positive feedback loop"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0d9488"/></marker></defs><rect x="30" y="30" width="170" height="50" rx="9" fill="#eef0ff" stroke="#4f46e5" stroke-width="2"/><text x="115.0" y="59.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">More users join</text><rect x="360" y="30" width="170" height="50" rx="9" fill="#e6f7f4" stroke="#0d9488" stroke-width="2"/><text x="445.0" y="51.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">Network is more</text><text x="445.0" y="67.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">valuable to each user</text><rect x="195" y="170" width="170" height="50" rx="9" fill="#fff6e5" stroke="#d97706" stroke-width="2"/><text x="280.0" y="191.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">Even more users</text><text x="280.0" y="207.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">want to join</text><line x1="200" y1="55" x2="358" y2="55" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="450" y1="80" x2="330" y2="168" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="230" y1="168" x2="110" y2="82" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><text x="280" y="120" text-anchor="middle" style="font-size:14px;fill:#e11d48;font-weight:700;">positive feedback loop</text><text x="280" y="22" text-anchor="middle" style="font-size:12px;">(works the same way in reverse: fewer users, less value, even fewer users)</text></svg>
+<p class="cap">The self-feeding loop behind every network effect.</p>
+<h3>1.1 Two types of markets</h3>
+<table><tr><th></th><th>Network (communication) markets</th><th>System markets</th></tr>
+<tr><td><b>Where value comes from</b></td><td>talking to other consumers through the network</td><td>combining components that complete each other (hardware + software)</td></tr>
+<tr><td><b>Type of effect</b></td><td><b>Direct</b> network effect</td><td><b>Indirect</b> network effect</td></tr>
+<tr><td><b>Chain of logic</b></td><td>more agents → more people to talk to → more reason to join</td><td>more users → developers write more apps → more reason for users to buy the system</td></tr>
+<tr><td><b>Examples</b></td><td>phone, fax, email, instant messaging, languages</td><td>video-game consoles, tablets, smartphones</td></tr></table>
+<div class="box ex"><b>Easy memory trick.</b> Direct = <i>people ↔ people</i>. Indirect = <i>people → apps → people</i>. A language is a direct effect: if nobody else speaks it, it is useless to you.</div>
+<h3>1.2 Network effects vs switching costs</h3>
+<p><b>Switching costs</b> (slide 7): if you switch from one product to a functionally identical product from another firm, you pay a cost, because you made an investment tied to the first firm. The investment can be <b>physical</b> (you bought the device) or <b>informational</b> (you learned the software). You value <i>compatibility with your own past purchases</i>. Result: <b>lock-in</b>, which gives the seller market power.</p>
+<p><b>Network effects</b> (slide 8) are different: you value <i>compatibility with other consumers' purchases</i> (so you can communicate, or use the same add-ons).</p>
+<table><tr><th>Switching costs</th><th>Network effects</th></tr>
+<tr><td>compatible with <b>my own</b> earlier buying</td><td>compatible with <b>others'</b> buying</td></tr>
+<tr><td>lock-in comes from my own sunk investment</td><td>lock-in comes from everyone else being there</td></tr></table>
+<p>Two more things the slides stress about network markets:</p>
+<ul><li><b>Expectations play a key role.</b> Contracts rarely specify the complementary transactions (who will write apps? who will join?), so buyers' <i>beliefs</i> about them matter a lot.</li>
+<li><b>History matters.</b> For consumers, past adoptions guide future adoptions. For firms, past market share is a valuable asset.</li></ul>
+</section>
+
+<section id="s2">
+<h2>2. How to model demand for a network good</h2>
+<div class="box def"><b>Typical utility function (slide 9).</b>
+<span class="eq">U<sub>ij</sub> = a<sub>i</sub> + f<sub>i</sub>( n<sup>e</sup><sub>j</sub> )</span>
+<ul><li><b>a<sub>i</sub></b> = <i>stand-alone benefit</i>: what consumer <i>i</i> gets from just using the technology, even if nobody else did.</li>
+<li><b>n<sup>e</sup><sub>j</sub></b> = <i>expected</i> number of consumers on network <i>j</i>.</li>
+<li><b>f<sub>i</sub>(0) = 0</b> and <b>f<sub>i</sub>′ &gt; 0</b>: with an empty network you get no network bonus, and every extra user adds to your utility.</li></ul>
+This one formula can model both direct and indirect effects.</div>
+<h3>2.1 Why "expected"? Two ways to model expectations (slide 10)</h3>
+<p>You decide <i>today</i>, but the network size that matters is the size <i>after</i> others decide too. So you need a guess.</p>
+<table><tr><th>Fulfilled (rational) expectations</th><th>Myopic expectations</th></tr>
+<tr><td>Consumers buy based on <b>expected future network sizes</b>. We keep only outcomes where the guess turns out <b>correct</b>.</td><td>Consumers look only at the <b>actual current</b> network sizes.</td></tr>
+<tr><td>Used for: one network good (sections 3–7 of these notes).</td><td>Used for: sequential lock-in model (section 9).</td></tr></table>
+<h3>2.2 Heterogeneous consumers (slides 11–13)</h3>
+<p>People are not identical. The slides use a type <b>θ</b> and two possible shapes:</p>
+<div class="eq">Heterogeneous <b>network</b> benefits: &nbsp;U(θ) = a + θ·v·n<sup>e</sup><br>Heterogeneous <b>stand-alone</b> benefits: &nbsp;U(θ) = θ·a + v·n<sup>e</sup></div>
+<p>Here <b>v</b> measures how strong the network effect is. In the first form, a high-θ person cares a lot about network size. In the second, a high-θ person cares a lot about the product itself.</p>
+<div class="box ex"><b>Why are early adopters "high θ"?</b> Consumer electronics are bought sequentially, and a small group buys first.
+<ul><li><b>BlackBerry</b>: early adopters = business people who value reading/sending email anytime, anywhere. Heterogeneous <i>network</i> benefits.</li>
+<li><b>High-definition TV</b>: early adopters = tech fans who just want better picture quality. Heterogeneous <i>stand-alone</i> benefits.</li></ul></div>
+<p>From here on, the slides work with the first form, <span class="m">U(θ) = a + θ v n<sup>e</sup></span>.</p>
+</section>
+
+<section id="s3">
+<h2>3. Benchmark: a market with NO network effects</h2>
+<p>We first learn how a normal market behaves, so we can see exactly what network effects change.</p>
+<h3>3.1 Setting up the consumers (slides 15–17)</h3>
+<ul><li>A huge number of buyers, each tiny, so nobody can move the price (<b>price-taking</b>).</li>
+<li>Name the consumers by the real numbers strictly between 0 and 1. Total mass = 1. The consumers named between 0 and x make up an <b>x fraction</b> of the population.</li>
+<li>Each wants <b>at most one unit</b>. Each has a <b>reservation price</b> (the most she'll pay). With no network effect, willingness to pay is <i>only</i> this personal interest.</li>
+<li>Line them up in order of <b>decreasing</b> reservation price. If x has a higher price than y, then x &lt; y. Write <span class="m">r(x)</span> for consumer x's reservation price. We assume <span class="m">r(·)</span> is continuous and strictly decreasing.</li></ul>
+<h3>3.2 Who buys? (slides 18–21)</h3>
+<p>At market price <i>p</i>, everyone with reservation price ≥ p buys, everyone below does not. So:</p>
+<ul><li>if <span class="m">p ≥ r(0)</span> (the highest reservation price) → <b>nobody</b> buys;</li><li>if <span class="m">p ≤ r(1)</span> (the lowest) → <b>everybody</b> buys;</li>
+<li>if <span class="m">r(1) &lt; p &lt; r(0)</span> → there is exactly one x with <span class="m">r(x) = p</span> (because r is continuous and strictly decreasing). Consumers 0 to x buy, the rest do not. An <b>x fraction</b> buys.</li></ul>
+<p>Do this for every p and you get the <b>demand</b>. <span class="m">r(·)</span> is the <b>inverse demand</b> (price in terms of quantity), and its inverse gives x in terms of p.</p>
+<h3>3.3 Supply and equilibrium (slides 22–25)</h3>
+<p>Producers can make the good at constant cost <b>p*</b> per unit and there are many of them. Competition pushes profit to zero, so the price is <b>p*</b> no matter how much is made. Assume <span class="m">r(0) &gt; p* &gt; r(1)</span>. Then there is a unique <b>x*</b> with <span class="m">r(x*) = p*</span>. That is the equilibrium quantity.</p>
+<svg viewBox="0 0 590 270" role="img" aria-label="Market without network effects"><polygon points="60.0,32.0 310.0,142.0 60.0,142.0" fill="#c8f2e6"/><polygon points="310.0,142.0 460.0,208.0 460.0,142.0" fill="#ffd9df"/><line x1="60" y1="230" x2="480" y2="230" class="ax"/><line x1="60" y1="230" x2="60" y2="10" class="ax"/><line x1="60" y1="32" x2="460" y2="208" stroke="#4f46e5" stroke-width="3"/><line x1="60" y1="142" x2="460" y2="142" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="310.0" y1="142" x2="310.0" y2="230" stroke="#555" stroke-dasharray="3 3"/><text x="52" y="36" text-anchor="end" style="font-size:13px;">r(0)</text><text x="52" y="212" text-anchor="end" style="font-size:13px;">r(1)</text><text x="52" y="146" text-anchor="end" style="font-size:13px;">p*</text><text x="310.0" y="248" text-anchor="middle" style="font-size:13px;">x*</text><text x="460" y="248" text-anchor="middle" style="font-size:13px;">1</text><text x="60" y="248" text-anchor="middle" style="font-size:13px;">0</text><text x="140.0" y="98.0" text-anchor="middle" style="font-size:12px;fill:#0b6b5d;">gain: r(x) − p* > 0</text><text x="404.0" y="160" text-anchor="middle" style="font-size:12px;fill:#b0123a;">loss if they buy</text><text x="360.0" y="54" text-anchor="start" style="font-size:13px;fill:#4f46e5;font-weight:700;">r(x)  reservation price</text><text x="482" y="146" text-anchor="start" style="font-size:12px;fill:#d97706;">p* = cost</text><text x="300" y="262" text-anchor="middle" style="font-size:12px;">consumers x (sorted: biggest willingness to pay first)</text></svg>
+<p class="cap">Example: r(x) = 9 − 8x, p* = 4, so x* = 5/8. Green = surplus we want. Red = loss we avoid.</p>
+<div class="box der"><b>Why x* is an equilibrium (pressure argument).</b>
+<ul><li>If fewer than x* buy, someone with r(x) &gt; p* is not buying and wishes she were → <b>upward pressure</b>.</li>
+<li>If more than x* buy, someone with r(x) &lt; p* bought and regrets it → <b>downward pressure</b>.</li>
+<li>Only at x* is nobody unhappy.</li></ul></div>
+<h3>3.4 This equilibrium is socially optimal (slides 26–27)</h3>
+<p><b>Social welfare</b> = total reservation prices of those who get the good − total production cost. Each consumer x′ who gets one adds <span class="m">r(x′) − p*</span>.</p>
+<div class="box der"><b>Derivation.</b> Suppose society serves consumers 0 to x.
+<span class="eq">W(x) = ∫<sub>0</sub><sup>x</sup> [ r(x′) − p* ] dx′</span>
+It's the <i>signed area</i> between the curve r(x) and the line p*. To get the most:
+<ol><li>Give the good to the <b>highest</b> reservation prices first, which is why consumers are sorted this way.</li>
+<li>Keep adding consumers while the integrand is positive, i.e. while r(x′) &gt; p*.</li>
+<li>Stop the moment it turns negative, i.e. at r(x′) = p*, which is x*.</li></ol>
+Or by calculus: <span class="m">dW/dx = r(x) − p*</span>, which is positive before x*, zero at x*, negative after. So W is biggest at x*.</div>
+<div class="box ex"><b>Number check.</b> r(x) = 9 − 8x, p* = 4. Then r(x*) = 4 gives x* = 5/8. Welfare = ∫<sub>0</sub><sup>5/8</sup> (5 − 8x) dx = 5·(5/8) − 4·(25/64) = 3.125 − 1.5625 = <b>1.5625</b> = triangle (base 5/8 × height 5 ÷ 2). Try x = 0.7: 3.5 − 1.96 = 1.54, which is smaller ✓.</div>
+<p><b>Takeaway:</b> without network effects, <i>the market gets it exactly right</i>. Now watch that break.</p>
+</section>
+
+<section id="s4">
+<h2>4. Adding network effects: derive the demand curve</h2>
+<p>Now consumers are spread over a taste parameter θ, uniformly on [0, 1] (mass 1). Consumer θ has</p>
+<div class="eq">u(θ) = a + θ·v·n<sup>e</sup> − p &nbsp; if she buys, &nbsp; 0 if she doesn't</div>
+<p>(We normalise not using the technology to 0.) High θ means she values the network a lot.</p>
+<div class="box der"><b>Step-by-step derivation (slides 28–29).</b>
+<ol>
+<li><b>Find the indifferent consumer θ̂.</b> She is just willing to buy: <span class="m">a + θ̂ v n<sup>e</sup> − p = 0</span>.</li>
+<li><b>Solve for θ̂.</b> <span class="m">θ̂ = (p − a) / (v n<sup>e</sup>)</span>.</li>
+<li><b>Who buys?</b> Utility rises with θ, so everyone <i>above</i> θ̂ buys. Since θ is uniform on [0,1], the fraction above θ̂ is <span class="m">1 − θ̂</span>.</li>
+<li><b>Demand:</b> <span class="m">n = 1 − θ̂ = 1 − (p − a)/(v n<sup>e</sup>)</span>.</li>
+<li><b>Flip it to get price in terms of n:</b> (p − a)/(v n<sup>e</sup>) = 1 − n ⇒ <span class="eq">p(n, n<sup>e</sup>) = a + v·n<sup>e</sup>·(1 − n)</span></li></ol>
+In words: <b>p(n, n<sup>e</sup>)</b> is the price at which exactly <i>n</i> people buy when everyone <i>expects</i> n<sup>e</sup>. For a fixed n<sup>e</sup> this is a <b>straight line</b> in n, from height <span class="m">a + v n<sup>e</sup></span> at n = 0 down to <span class="m">a</span> at n = 1.</div>
+<h3>4.1 Fulfilled expectations: force n<sup>e</sup> = n</h3>
+<p>Expectations are only <b>rational</b> if they come true: n = n<sup>e</sup>. Substitute:</p>
+<div class="eq"><b>p(n, n) = a + v·n·(1 − n)</b> &nbsp; (the <i>fulfilled-expectations demand curve</i>)</div>
+<p>It matches each price p with the adoption levels n where, <i>if</i> everyone expects n, exactly n really adopt at p.</p>
+<svg viewBox="0 0 600 300" role="img" aria-label="Demand curves and fulfilled expectations curve"><line x1="60" y1="250" x2="490" y2="250" class="ax"/><line x1="60" y1="250" x2="60" y2="38.0" class="ax"/><line x1="60" y1="170.0" x2="460" y2="210" stroke="#0d9488" stroke-width="2" opacity=".85"/><circle cx="160.0" cy="180.0" r="4.5" fill="#0d9488"/><text x="54" y="174.0" text-anchor="end" style="font-size:11px;fill:#0d9488;">2</text><line x1="60" y1="130.0" x2="460" y2="210" stroke="#4f46e5" stroke-width="2" opacity=".85"/><circle cx="260.0" cy="170.0" r="4.5" fill="#4f46e5"/><text x="54" y="134.0" text-anchor="end" style="font-size:11px;fill:#4f46e5;">3</text><line x1="60" y1="90.0" x2="460" y2="210" stroke="#7c3aed" stroke-width="2" opacity=".85"/><circle cx="360.0" cy="180.0" r="4.5" fill="#7c3aed"/><text x="54" y="94.0" text-anchor="end" style="font-size:11px;fill:#7c3aed;">4</text><line x1="60" y1="50.0" x2="460" y2="210" stroke="#d97706" stroke-width="2" opacity=".85"/><circle cx="460.0" cy="210.0" r="4.5" fill="#d97706"/><text x="54" y="54.0" text-anchor="end" style="font-size:11px;fill:#d97706;">5</text><polyline points="60.0,210.0 64.0,208.4 68.0,206.9 72.0,205.3 76.0,203.9 80.0,202.4 84.0,201.0 88.0,199.6 92.0,198.2 96.0,196.9 100.0,195.6 104.0,194.3 108.0,193.1 112.0,191.9 116.0,190.7 120.0,189.6 124.0,188.5 128.0,187.4 132.0,186.4 136.0,185.4 140.0,184.4 144.0,183.5 148.0,182.5 152.0,181.7 156.0,180.8 160.0,180.0 164.0,179.2 168.0,178.5 172.0,177.7 176.0,177.1 180.0,176.4 184.0,175.8 188.0,175.2 192.0,174.6 196.0,174.1 200.0,173.6 204.0,173.1 208.0,172.7 212.0,172.3 216.0,171.9 220.0,171.6 224.0,171.3 228.0,171.0 232.0,170.8 236.0,170.6 240.0,170.4 244.0,170.3 248.0,170.1 252.0,170.1 256.0,170.0 260.0,170.0 264.0,170.0 268.0,170.1 272.0,170.1 276.0,170.3 280.0,170.4 284.0,170.6 288.0,170.8 292.0,171.0 296.0,171.3 300.0,171.6 304.0,171.9 308.0,172.3 312.0,172.7 316.0,173.1 320.0,173.6 324.0,174.1 328.0,174.6 332.0,175.2 336.0,175.8 340.0,176.4 344.0,177.1 348.0,177.7 352.0,178.5 356.0,179.2 360.0,180.0 364.0,180.8 368.0,181.7 372.0,182.5 376.0,183.5 380.0,184.4 384.0,185.4 388.0,186.4 392.0,187.4 396.0,188.5 400.0,189.6 404.0,190.7 408.0,191.9 412.0,193.1 416.0,194.3 420.0,195.6 424.0,196.9 428.0,198.2 432.0,199.6 436.0,201.0 440.0,202.4 444.0,203.9 448.0,205.3 452.0,206.9 456.0,208.4 460.0,210.0" fill="none" stroke="#e11d48" stroke-width="3"/><text x="80.0" y="228.0" text-anchor="start" style="font-size:13px;fill:#e11d48;font-weight:700;">red: p(n,n) = a + v·n·(1−n)</text><text x="80.0" y="242.0" text-anchor="start" style="font-size:11px;">top of the hill = a + v/4 = 2 (at n = ½)</text><text x="60" y="267" text-anchor="middle" style="font-size:13px;">0</text><text x="460" y="267" text-anchor="middle" style="font-size:13px;">1</text><text x="464" y="226" text-anchor="start" style="font-size:12px;">a=1</text><text x="160.0" y="267" text-anchor="middle" style="font-size:11px;">0.25</text><text x="260.0" y="267" text-anchor="middle" style="font-size:11px;">0.5</text><text x="360.0" y="267" text-anchor="middle" style="font-size:11px;">0.75</text><text x="300" y="292" text-anchor="middle" style="font-size:11px;">adoption n   (a=1, v=4: straight lines = demand if consumers EXPECT n^e = .25, .5, .75, 1)</text></svg>
+<p class="cap">Each coloured straight line is the demand for one belief n<sup>e</sup>. The red dots are where belief = reality (n = n<sup>e</sup>). Join the dots and you get the red parabola. (This is slide 31's picture.)</p>
+<div class="box der"><b>Shape of the red curve (do this in an exam).</b>
+<ul><li>At n = 0: p = a. At n = 1: p = a. Both ends are at height <b>a</b>.</li>
+<li><span class="m">dp/dn = v(1 − 2n)</span> = 0 ⇒ <b>n = ½</b>. Second derivative −2v &lt; 0, so it is a maximum.</li>
+<li>Maximum height: <span class="m">p(½,½) = a + v·½·½ = a + v/4</span>.</li>
+<li>So the curve is a hill (upside-down parabola) from a up to a + v/4 and back down to a.</li></ul>
+<b>Why does it go back down on the right?</b> When n is large, even the last buyer (small θ) barely values the network, so the price the <i>marginal</i> buyer will pay drops again.</div>
+</section>
+
+<section id="s5">
+<h2>5. Equilibrium network size: why there are three</h2>
+<p>Pick a price p and ask: which n are consistent? Solve <span class="m">p = a + v n (1 − n)</span> for n.</p>
+<div class="box der"><b>Derivation (slide 33).</b>
+<ol>
+<li>Start: <span class="m">v n (1 − n) = p − a</span>.</li>
+<li>Divide by v and expand: <span class="m">n − n² = (p − a)/v</span>, i.e. <span class="m">n² − n + (p − a)/v = 0</span>.</li>
+<li>Quadratic formula: <span class="m">n = [1 ± √(1 − 4(p − a)/v)] / 2</span>.</li>
+<li>Split the square root: <span class="eq">n<sub>1</sub>(p) = ½ − √(¼ − (p − a)/v), &nbsp;&nbsp; n<sub>2</sub>(p) = ½ + √(¼ − (p − a)/v)</span></li>
+<li>Both are real only if the root is real: ¼ − (p−a)/v ≥ 0 ⇔ <span class="m">p ≤ a + v/4</span>.</li></ol></div>
+<p>So, from the slides:</p>
+<ul><li><b>p &gt; a + v/4</b>: no equilibrium with positive n (the price is above the top of the hill).</li>
+<li><b>a &lt; p &lt; a + v/4</b>: <b>three</b> network sizes: n<sub>0</sub> = 0, n<sub>1</sub>(p), n<sub>2</sub>(p).</li></ul>
+<table><tr><th>Equilibrium</th><th>Why it's consistent</th></tr>
+<tr><td><b>n<sub>0</sub> = 0</b></td><td>Pessimistic expectations (n<sup>e</sup> = 0). Then willingness to pay is only a, and p &gt; a, so nobody buys.</td></tr>
+<tr><td><b>n<sub>1</sub>(p)</b> (small)</td><td>People expect a small network, so valuation is low and only buyers with a <b>large θ</b> buy.</td></tr>
+<tr><td><b>n<sub>2</sub>(p)</b> (large)</td><td>People expect a big network, so valuation is high and many buy, but the last buyer has a <b>small θ</b>.</td></tr></table>
+<div class="box warn"><b>Each equilibrium is a self-fulfilling prophecy.</b> If everyone believes "it'll flop", it flops. If everyone believes "it'll be huge", it's huge. The same price, the same people, three outcomes. That's why expectations matter so much here, and it raises the question: <i>which one will we get?</i></div>
+<h3>5.1 Stability: which equilibria survive a small shake?</h3>
+<p>Start at an equilibrium, nudge it a bit (a few people change their mind, or the price wiggles). Does the market come back or run away? Rule of thumb on the picture: where the red curve is <b>above</b> the price line, consumers' willingness to pay beats the price → <b>more</b> people buy → n rises. Where the curve is <b>below</b> the line → n falls.</p>
+<svg viewBox="0 0 600 300" role="img" aria-label="Three equilibria and stability"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0d9488"/></marker></defs><line x1="60" y1="240" x2="490" y2="240" class="ax"/><line x1="60" y1="240" x2="60" y2="12.0" class="ax"/><polyline points="60.0,145.0 64.0,141.2 68.0,137.6 72.0,133.9 76.0,130.4 80.0,127.0 84.0,123.6 88.0,120.3 92.0,117.0 96.0,113.9 100.0,110.8 104.0,107.8 108.0,104.9 112.0,102.0 116.0,99.2 120.0,96.6 124.0,93.9 128.0,91.4 132.0,88.9 136.0,86.5 140.0,84.2 144.0,82.0 148.0,79.8 152.0,77.7 156.0,75.7 160.0,73.8 164.0,71.9 168.0,70.1 172.0,68.4 176.0,66.8 180.0,65.2 184.0,63.7 188.0,62.3 192.0,61.0 196.0,59.7 200.0,58.6 204.0,57.4 208.0,56.4 212.0,55.5 216.0,54.6 220.0,53.8 224.0,53.1 228.0,52.4 232.0,51.9 236.0,51.4 240.0,50.9 244.0,50.6 248.0,50.3 252.0,50.2 256.0,50.0 260.0,50.0 264.0,50.0 268.0,50.2 272.0,50.3 276.0,50.6 280.0,50.9 284.0,51.4 288.0,51.9 292.0,52.4 296.0,53.1 300.0,53.8 304.0,54.6 308.0,55.5 312.0,56.4 316.0,57.4 320.0,58.6 324.0,59.7 328.0,61.0 332.0,62.3 336.0,63.7 340.0,65.2 344.0,66.8 348.0,68.4 352.0,70.1 356.0,71.9 360.0,73.8 364.0,75.7 368.0,77.7 372.0,79.8 376.0,82.0 380.0,84.2 384.0,86.5 388.0,88.9 392.0,91.4 396.0,93.9 400.0,96.6 404.0,99.2 408.0,102.0 412.0,104.9 416.0,107.8 420.0,110.8 424.0,113.9 428.0,117.0 432.0,120.3 436.0,123.6 440.0,126.9 444.0,130.4 448.0,133.9 452.0,137.6 456.0,141.2 460.0,145.0" fill="none" stroke="#4f46e5" stroke-width="3"/><line x1="60" y1="73.75" x2="460" y2="73.75" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/><text x="464" y="77.75" text-anchor="start" style="font-size:12px;fill:#d97706;">cost c=1.75</text><text x="54" y="149" text-anchor="end" style="font-size:12px;">a=1</text><circle cx="60" cy="240" r="7" fill="#0d9488"/><circle cx="160.0" cy="73.75" r="7" fill="#e11d48"/><circle cx="360.0" cy="73.75" r="7" fill="#0d9488"/><circle cx="60" cy="240" r="7" fill="#0d9488"/><line x1="152.0" y1="268" x2="68.0" y2="268" stroke="#0d9488" stroke-width="2" marker-end="url(#ahg)"/><line x1="168.0" y1="268" x2="352.0" y2="268" stroke="#0d9488" stroke-width="2" marker-end="url(#ahg)"/><line x1="452.0" y1="268" x2="368.0" y2="268" stroke="#0d9488" stroke-width="2" marker-end="url(#ahg)"/><text x="110.0" y="284" text-anchor="middle" style="font-size:11px;">below cost:</text><text x="110.0" y="298" text-anchor="middle" style="font-size:11px;">shrinks</text><text x="260.0" y="284" text-anchor="middle" style="font-size:11px;">curve above cost: n grows</text><text x="412.0" y="284" text-anchor="middle" style="font-size:11px;">below cost:</text><text x="412.0" y="298" text-anchor="middle" style="font-size:11px;">shrinks</text><text x="72" y="230" text-anchor="start" style="font-size:12px;fill:#0d9488;">n0</text><text x="160.0" y="61.75" text-anchor="middle" style="font-size:13px;fill:#e11d48;font-weight:700;">n1</text><text x="360.0" y="61.75" text-anchor="middle" style="font-size:13px;fill:#0d9488;font-weight:700;">n2</text><text x="260.0" y="33.25000000000003" text-anchor="middle" style="font-size:12px;fill:#4f46e5;">curve p(n,n)</text></svg>
+<p class="cap">Example a = 1, v = 4, cost = 1.75 gives n<sub>1</sub> = 0.25 and n<sub>2</sub> = 0.75. The green arrows show which way n drifts.</p>
+<table><tr><th>Equilibrium</th><th>Nudge down</th><th>Nudge up</th><th>Verdict</th></tr>
+<tr><td>n<sub>0</sub> = 0</td><td>(can't go lower)</td><td>curve is below price just right of 0, so falls back to 0</td><td><b class="g">Stable</b></td></tr>
+<tr><td>n<sub>1</sub></td><td>curve below price → falls all the way to 0</td><td>curve above price → rises to n<sub>2</sub></td><td><b style="color:#e11d48">Unstable</b></td></tr>
+<tr><td>n<sub>2</sub></td><td>curve above price → rises back to n<sub>2</sub></td><td>curve below price → falls back to n<sub>2</sub></td><td><b class="g">Stable</b></td></tr></table>
+<div class="box def"><b>Critical mass.</b> n<sub>1</sub> is the <b>tipping point</b>. A network that gets past n<sub>1</sub> takes off to n<sub>2</sub>. A network that stays below n<sub>1</sub> collapses to zero. This is why start-ups give products away or spend heavily early: they must get past critical mass.</div>
+</section>
+
+<section id="s6">
+<h2>6. Supply side and the welfare problem</h2>
+<h3>6.1 Perfect competition</h3>
+<p>Constant cost <b>c ≥ 0</b> per unit with <b>c &lt; a + v/4</b> (so that it's possible to sell). Perfect competition means price = cost: <span class="m">p = c</span>. Then (slide 37):</p>
+<ul><li><b>If c ≤ a:</b> even someone with θ = 0 gets a ≥ c, so <b>everyone buys</b>: n<sup>c</sup> = 1 (full adoption, no coordination worry).</li>
+<li><b>If c &gt; a:</b> the market sits at the large stable equilibrium <span class="m">n<sup>c</sup> = ½ + √(¼ − (c − a)/v)</span>.</li></ul>
+<h3>6.2 What would a planner choose? (slide 38)</h3>
+<p>Social welfare = consumers' gains + the firms' profit. With p = p(n,n) the price part cancels (what consumers pay is what firms get), leaving total utility minus total cost.</p>
+<div class="box der"><b>Derivation of W(n).</b>
+<ol>
+<li>The n adopters are the θ in [1 − n, 1].</li>
+<li>Total utility of adopters (before price): <span class="m">∫<sub>1−n</sub><sup>1</sup> (a + θ v n) dθ</span>.</li>
+<li>Total cost: <span class="m">n·c</span>.</li>
+<li>Compute the integral: ∫ a dθ = a·n. And ∫<sub>1−n</sub><sup>1</sup> θ dθ = [θ²/2] = (1 − (1−n)²)/2 = (2n − n²)/2 = n − n²/2.</li>
+<li>So total utility = a·n + v·n·(n − n²/2) = a n + v n² − v n³/2.</li>
+<li><span class="eq">W(n) = (a − c)·n + v·n² − (v/2)·n³</span>
+(The slide writes the same thing as <span class="m">n(a + vn − c) − (n²/2)·v·n</span>.)</li></ol></div>
+<p><b>Maximise</b> W(n) subject to n ≤ 1. Derivative: <span class="m">W′(n) = (a − c) + 2vn − (3/2)v n²</span>. At n = 1: <span class="m">W′(1) = (a − c) + v/2</span>, which is positive when c &lt; a + v/2 (true, since c &lt; a + v/4).</p>
+<div class="box warn"><b>A careful point the slides skip.</b> W′ is positive at n = 1, but at n = 0 it equals a − c, which is negative when c &gt; a. So W can first dip and then rise. It never beats the end point though: W′ is a downward parabola, so it's positive on an interval ending at 1, meaning W decreases and then increases. The maximum is therefore at n = 0 or n = 1, and W(1) = (a − c) + v/2 &gt; 0 = W(0). So <b>n = 1 is the optimum</b>, which matches the slides.</div>
+<svg viewBox="0 0 540 270" role="img" aria-label="Social welfare curve"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0d9488"/></marker></defs><line x1="60" y1="200" x2="480" y2="200" class="ax"/><line x1="60" y1="233.0" x2="60" y2="35.0" class="ax"/><polyline points="60.0,200.0 64.0,200.8 68.0,201.5 72.0,202.1 76.0,202.6 80.0,203.1 84.0,203.4 88.0,203.7 92.0,203.9 96.0,204.0 100.0,204.1 104.0,204.0 108.0,203.9 112.0,203.8 116.0,203.5 120.0,203.2 124.0,202.8 128.0,202.4 132.0,201.9 136.0,201.3 140.0,200.7 144.0,200.0 148.0,199.2 152.0,198.4 156.0,197.5 160.0,196.6 164.0,195.6 168.0,194.5 172.0,193.4 176.0,192.3 180.0,191.1 184.0,189.8 188.0,188.6 192.0,187.2 196.0,185.8 200.0,184.4 204.0,182.9 208.0,181.4 212.0,179.9 216.0,178.3 220.0,176.7 224.0,175.0 228.0,173.3 232.0,171.6 236.0,169.9 240.0,168.1 244.0,166.3 248.0,164.4 252.0,162.6 256.0,160.7 260.0,158.8 264.0,156.8 268.0,154.9 272.0,152.9 276.0,150.9 280.0,148.9 284.0,146.9 288.0,144.8 292.0,142.8 296.0,140.7 300.0,138.6 304.0,136.5 308.0,134.4 312.0,132.3 316.0,130.2 320.0,128.1 324.0,126.0 328.0,123.9 332.0,121.8 336.0,119.7 340.0,117.6 344.0,115.5 348.0,113.4 352.0,111.3 356.0,109.3 360.0,107.2 364.0,105.1 368.0,103.1 372.0,101.1 376.0,99.0 380.0,97.0 384.0,95.1 388.0,93.1 392.0,91.2 396.0,89.2 400.0,87.3 404.0,85.5 408.0,83.6 412.0,81.8 416.0,80.0 420.0,78.2 424.0,76.5 428.0,74.8 432.0,73.1 436.0,71.5 440.0,69.9 444.0,68.3 448.0,66.8 452.0,65.3 456.0,63.9 460.0,62.5" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="360.0" cy="107.1875" r="6" fill="#4f46e5"/><line x1="360.0" y1="107.1875" x2="360.0" y2="200" stroke="#4f46e5" stroke-dasharray="4 3"/><circle cx="460" cy="62.5" r="6" fill="#e11d48"/><line x1="460" y1="62.5" x2="460" y2="200" stroke="#e11d48" stroke-dasharray="4 3"/><text x="354.0" y="97.1875" text-anchor="end" style="font-size:13px;fill:#4f46e5;font-weight:700;">market n2: W = 0.84</text><text x="456" y="52.5" text-anchor="end" style="font-size:13px;fill:#e11d48;font-weight:700;">planner n = 1: W = 1.25</text><text x="360.0" y="217" text-anchor="middle" style="font-size:13px;">0.75</text><text x="460" y="217" text-anchor="middle" style="font-size:13px;">1</text><text x="60" y="217" text-anchor="middle" style="font-size:13px;">0</text><line x1="364.0" y1="107.1875" x2="456" y2="62.5" stroke="#d97706" stroke-width="2.5" marker-end="url(#ah)"/><text x="460" y="167.0" text-anchor="end" style="font-size:12px;fill:#d97706;">welfare left on the table</text><text x="300" y="262" text-anchor="middle" style="font-size:11px;">network size n   (W(n) = (a−c)n + v·n² − v·n³/2 with a=1, v=4, c=1.75)</text></svg>
+<p class="cap">The market stops at n<sub>2</sub> = 0.75 but the best is n = 1. The orange arrow is the lost welfare (1.25 − 0.84 = 0.41).</p>
+<div class="box der"><b>Check with numbers</b> (a = 1, v = 4, c = 1.75). W(n) = −0.75n + 4n² − 2n³.
+<br>W(0.75) = −0.5625 + 2.25 − 0.84375 = <b>0.84375</b>. &nbsp; W(1) = −0.75 + 4 − 2 = <b>1.25</b>. (I also checked these by integrating numerically.)</div>
+<h3>6.3 Why the market under-provides (slide 39)</h3>
+<ul><li>When you join, you only count <i>your own</i> gain. You ignore that your joining makes <b>everyone else's</b> network better. That is a <b>positive externality</b>.</li>
+<li>Competitive firms don't internalise it either, so if cost is large enough they stop at n<sub>2</sub> &lt; 1.</li>
+<li>Result: <b>tendency toward under-provision</b> of the network good.</li></ul>
+<div class="box ex"><b>Careful.</b> The under-provision happens when c &gt; a. If c ≤ a, everybody buys anyway (n<sup>c</sup> = 1) and nothing is lost.</div>
+</section>
+<section id="s7">
+<h2>7. Practice: the language-learning game (slides 40–50)</h2>
+<p>This is the classic "network effect" exercise. A community has <b>600 type-A</b> people (native language A) and <b>400 type-B</b> people (native language B). Everyone speaks their own language. A can learn B at cost <b>C<sub>A</sub></b>, and B can learn A at cost <b>C<sub>B</sub></b>. Being able to talk to one person is worth <b>1</b>.</p>
+<div class="box def"><b>How to compute a payoff.</b> Payoff = (number of people you can talk to, <i>counting yourself</i>) − (your learning cost). Someone can talk to person X if they share at least one language.
+<br>• Nobody learns: A gets 600, B gets 400.
+<br>• Only A's learn B: A gets 1000 − C<sub>A</sub>, B gets 1000 (everybody now speaks something B understands).
+<br>• Only B's learn A: A gets 1000, B gets 1000 − C<sub>B</sub>.</div>
+<h3>Part 1. When is "nobody learns" a Nash equilibrium?</h3>
+<p>Check one person deviating at a time (the others stay put).</p>
+<ul><li>One A learns B: she now reaches 600 + 400 = 1000, paying C<sub>A</sub>. Net 1000 − C<sub>A</sub>. No gain if <span class="m">1000 − C<sub>A</sub> ≤ 600 ⇒ C<sub>A</sub> ≥ 400</span>.</li>
+<li>One B learns A: net 1000 − C<sub>B</sub>. No gain if <span class="m">1000 − C<sub>B</sub> ≤ 400 ⇒ C<sub>B</sub> ≥ 600</span>.</li></ul>
+<div class="box der"><b>Answer 1:</b> C<sub>A</sub> ≥ 400 <b>and</b> C<sub>B</sub> ≥ 600.</div>
+<h3>Part 2. When is it socially efficient that the A's learn B?</h3>
+<p>Social efficiency means: maximise <i>total benefits − total costs</i>.</p>
+<ol><li><b>Extra benefit if all A's learn B:</b> each of the 600 A's can now talk to 400 more people → 600 × 400 = 240,000. Each of the 400 B's can now talk to 600 A's → 400 × 600 = 240,000. Total extra = <b>480,000</b>.</li>
+<li><b>Extra cost:</b> 600 people × C<sub>A</sub> = 600·C<sub>A</sub>.</li>
+<li>Worth doing at all: 480,000 &gt; 600·C<sub>A</sub> ⇒ <span class="m">C<sub>A</sub> &lt; 800</span> (the slide writes 800 ≥ C<sub>A</sub>).</li>
+<li>Better than the alternative "all B's learn A": that gives the <b>same</b> 480,000 benefit but costs 400·C<sub>B</sub>. A's learning is cheaper when 600·C<sub>A</sub> ≤ 400·C<sub>B</sub> ⇒ <span class="m">C<sub>A</sub> ≤ (2/3)·C<sub>B</sub></span>.</li></ol>
+<div class="box der"><b>Answer 2:</b> C<sub>A</sub> ≤ 800 and C<sub>A</sub> ≤ (2/3)·C<sub>B</sub>.</div>
+<p><i>Why the benefit is identical either way:</i> the bridge is the same, 1000 people all can talk to each other. Only the <b>cost</b> differs, and there are fewer B's (400) to teach, though each may find it pricier.</p>
+<h3>Part 3. Equilibrium where A's learn B and B's don't learn A</h3>
+<p>Payoffs are (1000 − C<sub>A</sub>, 1000).</p>
+<ul><li>An A who drops B would go to 600. She stays if <span class="m">1000 − C<sub>A</sub> ≥ 600 ⇒ C<sub>A</sub> ≤ 400</span>.</li>
+<li>A B has no reason to pay C<sub>B</sub>: he already reaches all 1000, so learning A would only subtract C<sub>B</sub> ≥ 0.</li></ul>
+<div class="box der"><b>Answer 3:</b> C<sub>A</sub> ≤ 400 (no condition on C<sub>B</sub>).</div>
+<h3>Part 4. Equilibrium where B's learn A and A's don't learn B</h3>
+<p>Payoffs (1000, 1000 − C<sub>B</sub>). A B who stops learning would fall to 400, so he stays if <span class="m">1000 − C<sub>B</sub> ≥ 400 ⇒ C<sub>B</sub> ≤ 600</span>.</p>
+<div class="box der"><b>Answer 4:</b> C<sub>B</sub> ≤ 600.</div>
+<div class="box ex"><b>Spot the pattern.</b> Nobody-learns needs costs <i>high</i> (C<sub>A</sub> ≥ 400, C<sub>B</sub> ≥ 600). A-learns needs C<sub>A</sub> <i>low</i> (≤ 400). B-learns needs C<sub>B</sub> <i>low</i> (≤ 600). The thresholds 400 and 600 are just the sizes of the other group: <b>it's worth learning the other language up to the number of extra people it opens up to you</b> (the extra 400 for an A, the extra 600 for a B).</div>
+<h3>Part 5. Three groups: 600 A, 200 B, 200 C (same cost c for everyone)</h3>
+<p>Question: for which c are there <b>two</b> equilibria, "nobody learns" <i>and</i> "B's and C's learn A"?</p>
+<div class="box der"><b>Equilibrium 1: nobody learns.</b> Payoffs (600, 200, 200).
+<ul><li>An A learning B (or C) gets 600 + 200 − c = 800 − c, so no gain if c ≥ 200.</li>
+<li>A B learning A gets 200 + 600 − c = 800 − c, so no gain if 800 − c ≤ 200 ⇒ <b>c ≥ 600</b>. (A C is identical.)</li></ul>
+The strictest condition wins: <b>c ≥ 600</b>.
+<br><b>Equilibrium 2: B's and C's learn A.</b> Payoffs (1000, 1000 − c, 1000 − c). Everybody shares language A, so everyone reaches 1000.
+<ul><li>A B who drops A is back to his own 200 (the C's he could also reach don't speak B). He stays if 1000 − c ≥ 200 ⇒ <b>c ≤ 800</b>.</li>
+<li>An A has no reason to learn anything: she already reaches all 1000.</li></ul></div>
+<svg viewBox="0 0 560 270" role="img" aria-label="Three-group language game: which equilibria for which c"><line x1="60" y1="215" x2="520" y2="215" class="ax"/><rect x="324.0" y="40" width="176.0" height="30" fill="#d9e0ff" opacity=".9"/><text x="412.0" y="59" text-anchor="middle" style="font-size:12px;">nobody learns: c ≥ 600</text><rect x="60.0" y="90" width="352.0" height="30" fill="#c8f2e6" opacity=".9"/><text x="236.0" y="109" text-anchor="middle" style="font-size:12px;">B and C learn A: c ≤ 800</text><rect x="324.0" y="140" width="88.0" height="55" fill="#ffe3a8"/><text x="368.0" y="164" text-anchor="middle" style="font-size:13px;font-weight:700;">BOTH</text><text x="368.0" y="182" text-anchor="middle" style="font-size:12px;">600–800</text><text x="60.0" y="232" text-anchor="middle" style="font-size:11px;">0</text><text x="148.0" y="232" text-anchor="middle" style="font-size:11px;">200</text><text x="236.0" y="232" text-anchor="middle" style="font-size:11px;">400</text><text x="324.0" y="232" text-anchor="middle" style="font-size:11px;">600</text><text x="412.0" y="232" text-anchor="middle" style="font-size:11px;">800</text><text x="500.0" y="232" text-anchor="middle" style="font-size:11px;">1000</text><text x="290" y="256" text-anchor="middle" style="font-size:12px;">learning cost c per person</text></svg>
+<p class="cap">Both equilibria exist exactly in the overlap 600 ≤ c ≤ 800. That's the same "many equilibria" story as section 5, now in a game.</p>
+<div class="box der"><b>Answer 5: 600 ≤ c ≤ 800.</b> If c &gt; 800 only "nobody learns" survives (integrating costs too much). If c &lt; 600, "nobody learns" falls apart, because a B would happily pay c to reach 800 people instead of 200.</div>
+</section>
+
+<section id="s8">
+<h2>8. Several network goods: what can go wrong?</h2>
+<p>Often there are <b>competing, incompatible</b> network goods (iOS vs Android, rival video formats). Consumers must coordinate. Three possible failures (slide 51):</p>
+<ul><li>The market is dominated by the <b>"wrong"</b> technology.</li><li><b>Excess inertia</b>: stuck on the old one when the new one is better.</li><li><b>Excess momentum</b>: rush to the new one when the old one was better.</li></ul>
+<p>The slides study this with two models. Model 1 follows many consumers arriving one by one who don't think strategically. Model 2 follows two clever consumers who play a game.</p>
+</section>
+
+<section id="s9">
+<h2>9. Model 1: sequential choices, self-reinforcement and lock-in</h2>
+<h3>9.1 Setup (slides 52–54)</h3>
+<ul><li>Two goods with network effects: <b>A</b> and <b>B</b>. Consumers have <b>myopic expectations</b> (they look at current sizes only).</li>
+<li><b>A-fans</b> like A more at the stand-alone level; <b>B-fans</b> like B more.</li>
+<li>Consumers arrive one per period. Each is an A-fan or B-fan with <b>equal probability</b>. She picks the good that gives her more utility.</li></ul>
+<table><tr><th></th><th>Good A</th><th>Good B</th></tr>
+<tr><td><b>A-fan</b></td><td>θ<sub>A</sub> + v·n<sup>t</sup><sub>A</sub></td><td>θ<sub>B</sub> + v·n<sup>t</sup><sub>B</sub></td></tr>
+<tr><td><b>B-fan</b></td><td>μ<sub>A</sub> + v·n<sup>t</sup><sub>A</sub></td><td>μ<sub>B</sub> + v·n<sup>t</sup><sub>B</sub></td></tr></table>
+<p>with θ<sub>A</sub> &gt; θ<sub>B</sub> (A-fans prefer A) and μ<sub>B</sub> &gt; μ<sub>A</sub> (B-fans prefer B). The state we track is the <b>lead</b>: <span class="m">δ<sub>t</sub> = n<sup>t</sup><sub>A</sub> − n<sup>t</sup><sub>B</sub></span>.</p>
+<h3>9.2 Derive the two thresholds (slide 56)</h3>
+<div class="box der"><b>The (t+1)-th consumer is an A-fan.</b> She picks A iff
+<span class="eq">θ<sub>A</sub> + v n<sub>A</sub> ≥ θ<sub>B</sub> + v n<sub>B</sub></span>
+Move the n's to one side: <span class="m">v(n<sub>A</sub> − n<sub>B</sub>) ≥ θ<sub>B</sub> − θ<sub>A</sub></span>. Divide by v &gt; 0:
+<span class="eq">δ<sub>t</sub> ≥ −(θ<sub>A</sub> − θ<sub>B</sub>)/v ≡ Δ<sub>A</sub></span>
+Because θ<sub>A</sub> &gt; θ<sub>B</sub>, <b>Δ<sub>A</sub> &lt; 0</b>.
+<br><br><b>The consumer is a B-fan.</b> She picks B iff μ<sub>B</sub> + v n<sub>B</sub> ≥ μ<sub>A</sub> + v n<sub>A</sub> ⇔ v(n<sub>A</sub> − n<sub>B</sub>) ≤ μ<sub>B</sub> − μ<sub>A</sub>:
+<span class="eq">δ<sub>t</sub> ≤ (μ<sub>B</sub> − μ<sub>A</sub>)/v ≡ Δ<sub>B</sub></span>
+Because μ<sub>B</sub> &gt; μ<sub>A</sub>, <b>Δ<sub>B</sub> &gt; 0</b>. So Δ<sub>B</sub> &gt; 0 &gt; Δ<sub>A</sub>.</div>
+<p><b>Reading the thresholds:</b> an A-fan will still buy B if B is <i>ahead</i> by less than |Δ<sub>A</sub>| (B's network bonus is not big enough to overcome her taste). Once B leads by more than that, she switches to B too. Same for B-fans with A.</p>
+<h3>9.3 Three regions</h3>
+<table><tr><th>Where is δ<sub>t</sub>?</th><th>A-fan buys</th><th>B-fan buys</th><th>Effect on δ</th></tr>
+<tr><td><b>Region III:</b> δ &gt; Δ<sub>B</sub> (A far ahead)</td><td>A</td><td><b>A</b> (switches!)</td><td>δ +1 every time → <b>A lock-in</b></td></tr>
+<tr><td><b>Region II:</b> Δ<sub>A</sub> ≤ δ ≤ Δ<sub>B</sub></td><td>A</td><td>B</td><td>+1 or −1 with prob ½ each → <b>fair random walk</b></td></tr>
+<tr><td><b>Region I:</b> δ &lt; Δ<sub>A</sub> (B far ahead)</td><td><b>B</b> (switches!)</td><td>B</td><td>δ −1 every time → <b>B lock-in</b></td></tr></table>
+<p class="cap">Region names follow the slide's figure: I at the bottom, III on top.</p>
+<svg viewBox="0 0 560 370" role="img" aria-label="Random walk with absorbing barriers"><rect x="50" y="155.5" width="432" height="39.0" fill="#fff6e5"/><rect x="50" y="19.0" width="432" height="136.5" fill="#e6f7f4"/><rect x="50" y="194.5" width="432" height="136.5" fill="#ffecef"/><line x1="50" y1="175.0" x2="482" y2="175.0" stroke="#999" stroke-dasharray="3 3"/><line x1="50" y1="155.5" x2="482" y2="155.5" stroke="#d97706" stroke-width="2"/><line x1="50" y1="194.5" x2="482" y2="194.5" stroke="#d97706" stroke-width="2"/><line x1="50" y1="331.0" x2="50" y2="19.0" class="ax"/><polyline points="50.0,175.0 66.0,168.5 82.0,162.0 98.0,155.5 114.0,149.0 130.0,142.5 146.0,136.0 162.0,129.5 178.0,123.0 194.0,116.5 210.0,110.0 226.0,103.5 242.0,97.0 258.0,90.5 274.0,84.0 290.0,77.5 306.0,71.0 322.0,64.5 338.0,58.0 354.0,51.5 370.0,45.0 386.0,38.5 402.0,32.0 418.0,25.5 434.0,19.0 450.0,12.5 466.0,6.0 482.0,-0.5" fill="none" stroke="#0d9488" stroke-width="2.6"/><polyline points="50.0,175.0 66.0,181.5 82.0,188.0 98.0,181.5 114.0,175.0 130.0,181.5 146.0,188.0 162.0,194.5 178.0,188.0 194.0,194.5 210.0,201.0 226.0,207.5 242.0,214.0 258.0,220.5 274.0,227.0 290.0,233.5 306.0,240.0 322.0,246.5 338.0,253.0 354.0,259.5 370.0,266.0 386.0,272.5 402.0,279.0 418.0,285.5 434.0,292.0 450.0,298.5 466.0,305.0 482.0,311.5" fill="none" stroke="#e11d48" stroke-width="2.6"/><text x="486" y="159.5" text-anchor="start" style="font-size:13px;fill:#d97706;font-weight:700;">Δ_B</text><text x="486" y="198.5" text-anchor="start" style="font-size:13px;fill:#d97706;font-weight:700;">Δ_A</text><text x="258" y="97.0" text-anchor="middle" style="font-size:13px;fill:#0b6b5d;">A dominates: everybody adopts A (lock-in)</text><text x="258" y="253.0" text-anchor="middle" style="font-size:13px;fill:#b0123a;">B dominates: everybody adopts B (lock-in)</text><text x="258" y="170.0" text-anchor="middle" style="font-size:11px;">between barriers: each fan buys her favourite → fair coin walk</text><text x="300" y="353.0" text-anchor="middle" style="font-size:11px;">time t (arriving consumers).   δ_t = n_A − n_B.   Same rules, two different histories, two different winners.</text></svg>
+<p class="cap">Illustrative simulation (Δ<sub>A</sub> = −3, Δ<sub>B</sub> = 3). Same rules, different lucky streaks, opposite winners. The walk stays in the middle band until it escapes; after that it can never come back.</p>
+<h3>9.4 No network effect vs network effect (slide 55)</h3>
+<table><tr><th></th><th>v = 0 (no network effect)</th><th>v &gt; 0 (network effect)</th></tr>
+<tr><td>Process</td><td>Plain random walk (ahistorical)</td><td>Random walk with <b>absorbing barriers</b></td></tr>
+<tr><td>What happens</td><td>By the law of large numbers δ<sub>t</sub>/t → 0, a roughly <b>50/50 split</b></td><td>With probability 1 a barrier is eventually hit; then <b>one good takes everything</b></td></tr>
+<tr><td>Does history matter?</td><td>No</td><td><b>Yes</b></td></tr></table>
+<div class="box ex"><b>Extra worked example (not on slides; my own, using a fair coin in the middle).</b> Take Δ<sub>A</sub> = −3 and Δ<sub>B</sub> = 3. Lock-in happens when δ reaches +4 or −4. Between them it's a fair ±1 walk, so this is the classic gambler's-ruin problem:
+<ul><li>Start at δ = 0: P(A wins) = (0 + 4)/8 = <b>1/2</b>. Expected number of steps ≈ (4 − 0)(4 + 0) = 16. I simulated 4,000 runs: 49.5% A, average 16.2 steps ✓.</li>
+<li>Start from an <b>early lead</b> of δ = 2: P(A wins) = (2 + 4)/8 = <b>3/4</b>. A small early lead shifts the odds a lot. This is the "installed base matters" point.</li></ul></div>
+<h3>9.5 The six properties (slides 58–59)</h3>
+<ol>
+<li><b>Market dominance:</b> in the long run one good takes the market.</li>
+<li><b>Path dependence:</b> the outcome depends on <i>how</i> adoptions built up.</li>
+<li><b>Lock-in / inflexibility:</b> the left-behind good would have to close a widening gap, which almost nobody pays for.</li>
+<li><b>Installed base matters:</b> early lead = better odds.</li>
+<li><b>Non-predictability:</b> we know a monopoly will form, but not whose.</li>
+<li><b>Potential inefficiency:</b> the winner need not be the one with the best long-term payoff.</li></ol>
+<div class="box def"><b>One-line summary.</b> Competition between incompatible network goods probably ends with <b>a single winner</b>, which <b>can't be predicted</b> in advance and <b>may not be the best</b> option.</div>
+</section>
+
+<section id="s10">
+<h2>10. Model 2: the coordination problem</h2>
+<p>Model 1 had consumers who act mechanically. Now the two consumers are <b>strategic</b>: each takes the other's choice into account. It's a simultaneous 2-player game with complete information.</p>
+<h3>10.1 Setup (slides 60–62)</h3>
+<ul><li>Two users with the same utility. Each must choose to keep the <b>old good A</b> or switch to the <b>new good B</b>.</li>
+<li>U<sub>A</sub> = a<sub>A</sub> + n<sub>A</sub>·v<sub>A</sub> and U<sub>B</sub> = a<sub>B</sub> + n<sub>B</sub>·v<sub>B</sub> (n = number of users on that good, <b>including yourself</b>).</li>
+<li>v<sub>A</sub>, v<sub>B</sub> &gt; 0 and <b>Δ = a<sub>B</sub> − a<sub>A</sub> &gt; 0</b> (B is better on its own).</li></ul>
+<div class="box der"><b>Fill the payoff table.</b> If both pick A, n<sub>A</sub> = 2: each gets a<sub>A</sub> + 2v<sub>A</sub>. If you pick A and he picks B, you are alone on A (n<sub>A</sub> = 1): a<sub>A</sub> + v<sub>A</sub>, and he gets a<sub>B</sub> + v<sub>B</sub>.
+<table><tr><th>You \ Other</th><th>Old (A)</th><th>New (B)</th></tr>
+<tr><td><b>Old (A)</b></td><td>a<sub>A</sub>+2v<sub>A</sub> , a<sub>A</sub>+2v<sub>A</sub></td><td>a<sub>A</sub>+v<sub>A</sub> , a<sub>B</sub>+v<sub>B</sub></td></tr>
+<tr><td><b>New (B)</b></td><td>a<sub>B</sub>+v<sub>B</sub> , a<sub>A</sub>+v<sub>A</sub></td><td>a<sub>B</sub>+2v<sub>B</sub> , a<sub>B</sub>+2v<sub>B</sub></td></tr></table></div>
+<h3>10.2 Mismatched outcomes are never equilibria</h3>
+<div class="box der">Take (B, A) (you on B, he on A).
+<ol><li>You don't want to switch to A: <span class="m">a<sub>B</sub> + v<sub>B</sub> ≥ a<sub>A</sub> + 2v<sub>A</sub></span> ⇒ Δ ≥ 2v<sub>A</sub> − v<sub>B</sub>.</li>
+<li>He doesn't want to switch to B: <span class="m">a<sub>A</sub> + v<sub>A</sub> ≥ a<sub>B</sub> + 2v<sub>B</sub></span> ⇒ Δ ≤ v<sub>A</sub> − 2v<sub>B</sub>.</li>
+<li>Both together: 2v<sub>A</sub> − v<sub>B</sub> ≤ v<sub>A</sub> − 2v<sub>B</sub> ⇒ <b>v<sub>A</sub> + v<sub>B</sub> ≤ 0</b>, which is impossible since both are positive.</li></ol>
+(The slide says it as "0 ≥ v<sub>A</sub> + v<sub>B</sub>".) The case (A, B) is the same by symmetry. <b>Being alone on a network is always worse than joining the other person.</b></div>
+<h3>10.3 When is each matched outcome Nash?</h3>
+<div class="box der"><b>(A,A) is Nash</b> iff you don't gain by switching alone: a<sub>A</sub> + 2v<sub>A</sub> ≥ a<sub>B</sub> + v<sub>B</sub> ⇔ <span class="m">Δ ≤ 2v<sub>A</sub> − v<sub>B</sub></span>.
+<br><b>(B,B) is Nash</b> iff a<sub>B</sub> + 2v<sub>B</sub> ≥ a<sub>A</sub> + v<sub>A</sub> ⇔ <span class="m">Δ ≥ v<sub>A</sub> − 2v<sub>B</sub></span>.</div>
+<h3>10.4 Which one is better for both? Pareto comparison</h3>
+<p>Both players get the same payoff in a matched outcome, so "better for both" is simply "bigger payoff". (B,B) beats (A,A) iff</p>
+<div class="eq">a<sub>B</sub> + 2v<sub>B</sub> &gt; a<sub>A</sub> + 2v<sub>A</sub> ⇔ <b>Δ &gt; 2(v<sub>A</sub> − v<sub>B</sub>)</b></div>
+<p>(The slide doubles both sides, 2(a<sub>B</sub> + 2v<sub>B</sub>) vs 2(a<sub>A</sub> + 2v<sub>A</sub>), to compare total payoffs. Same result.)</p>
+<h3>10.5 Putting it together: four regions</h3>
+<p>Three lines cut the (v<sub>B</sub>, Δ) picture. Where they fall:</p>
+<ul><li>v<sub>A</sub> − 2v<sub>B</sub> (below it, B is not Nash),</li><li>2v<sub>A</sub> − 2v<sub>B</sub> (Pareto switch point),</li><li>2v<sub>A</sub> − v<sub>B</sub> (above it, A is not Nash).</li></ul>
+<svg viewBox="0 0 520 290" role="img" aria-label="Coordination regions"><polygon points="70.0,250.0 160.0,250.0 70.0,146.0" fill="#d9e0ff" opacity=".9"/><polygon points="70.0,146.0 160.0,250.0 250.0,250.0 70.0,42.0" fill="#ffe3a8" opacity=".9"/><polygon points="70.0,42.0 250.0,250.0 430.0,250.0" fill="#ffd0d8" opacity=".9"/><polygon points="70.0,42.0 430.0,250.0 475.0,250.0 475.0,16.0 70.0,16.0" fill="#c8f2e6" opacity=".9"/><line x1="70" y1="250" x2="475" y2="250" class="ax"/><line x1="70" y1="250" x2="70" y2="16" class="ax"/><line x1="70" y1="146" x2="160" y2="250" stroke="#1d2433" stroke-width="2"/><line x1="70" y1="42" x2="250" y2="250" stroke="#1d2433" stroke-width="2"/><line x1="70" y1="42" x2="430" y2="250" stroke="#1d2433" stroke-width="2"/><text x="94.75" y="218.8" text-anchor="middle" style="font-size:16px;font-weight:700;">I</text><text x="121.75" y="159.0" text-anchor="middle" style="font-size:16px;font-weight:700;">II</text><text x="178.0" y="148.60000000000002" text-anchor="middle" style="font-size:16px;font-weight:700;">III</text><text x="322.0" y="99.20000000000002" text-anchor="middle" style="font-size:16px;font-weight:700;">IV</text><text x="160" y="266" text-anchor="middle" style="font-size:12px;">vA/2</text><text x="250" y="266" text-anchor="middle" style="font-size:12px;">vA</text><text x="430" y="266" text-anchor="middle" style="font-size:12px;">2vA</text><text x="64" y="150" text-anchor="end" style="font-size:12px;">vA</text><text x="64" y="46" text-anchor="end" style="font-size:12px;">2vA</text><text x="64" y="20" text-anchor="end" style="font-size:13px;font-weight:700;">Δ</text><text x="479" y="266" text-anchor="end" style="font-size:13px;font-weight:700;">vB</text><text transform="rotate(35 371.500000 190.200000)" x="371.5" y="194.2" text-anchor="start" style="font-size:11px;">Δ = 2vA − vB</text><text x="290" y="282" text-anchor="middle" style="font-size:11px;">drawn for vA = 4 (so the lines meet the axes at vB = 2, 4, 8 and Δ = 4, 8, 8)</text></svg>
+<svg viewBox="0 0 620 330" role="img" aria-label="Which equilibria exist"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0d9488"/></marker></defs><rect x="150" y="8" width="320" height="40" rx="9" fill="#fff6e5" stroke="#d97706" stroke-width="2"/><text x="310.0" y="32.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">Compute Δ = a_B − a_A  (and vA, vB)</text><rect x="150" y="64" width="420" height="40" rx="9" fill="#d9e0ff" stroke="#4f46e5" stroke-width="2"/><text x="360.0" y="80.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">Δ < vA − 2vB</text><text x="360.0" y="96.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">→ only (A,A) is Nash</text><text x="95" y="88" text-anchor="middle" style="font-size:13px;font-weight:700;">Region I</text><rect x="150" y="130" width="420" height="40" rx="9" fill="#ffe3a8" stroke="#d97706" stroke-width="2"/><text x="360.0" y="146.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">vA − 2vB ≤ Δ ≤ 2vA − 2vB</text><text x="360.0" y="162.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">→ both Nash, (A,A) is better for both</text><text x="95" y="154" text-anchor="middle" style="font-size:13px;font-weight:700;">Region II</text><rect x="150" y="196" width="420" height="40" rx="9" fill="#ffd0d8" stroke="#e11d48" stroke-width="2"/><text x="360.0" y="212.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">2vA − 2vB < Δ ≤ 2vA − vB</text><text x="360.0" y="228.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">→ both Nash, (B,B) is better for both</text><text x="95" y="220" text-anchor="middle" style="font-size:13px;font-weight:700;">Region III</text><rect x="150" y="262" width="420" height="40" rx="9" fill="#c8f2e6" stroke="#0d9488" stroke-width="2"/><text x="360.0" y="278.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">Δ > 2vA − vB</text><text x="360.0" y="294.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">→ only (B,B) is Nash</text><text x="95" y="286" text-anchor="middle" style="font-size:13px;font-weight:700;">Region IV</text><line x1="310" y1="48" x2="310" y2="64" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="310" y1="104" x2="310" y2="130" stroke="#999" stroke-dasharray="3 3"/><line x1="310" y1="170" x2="310" y2="196" stroke="#999" stroke-dasharray="3 3"/><line x1="310" y1="236" x2="310" y2="262" stroke="#999" stroke-dasharray="3 3"/><text x="310" y="312" text-anchor="middle" style="font-size:11px;">as Δ grows (B gets better) the outcome moves from A-only to B-only, with a messy middle</text></svg>
+<table><tr><th>Region</th><th>Δ is…</th><th>Nash equilibria</th><th>Who is better for both?</th></tr>
+<tr><td><b>I</b></td><td>Δ &lt; v<sub>A</sub> − 2v<sub>B</sub></td><td>only (A,A)</td><td>(A,A), fine</td></tr>
+<tr><td><b>II</b></td><td>v<sub>A</sub> − 2v<sub>B</sub> ≤ Δ ≤ 2(v<sub>A</sub> − v<sub>B</sub>)</td><td>(A,A) and (B,B)</td><td>(A,A) is better → <b>excess momentum</b> risk</td></tr>
+<tr><td><b>III</b></td><td>2(v<sub>A</sub> − v<sub>B</sub>) &lt; Δ ≤ 2v<sub>A</sub> − v<sub>B</sub></td><td>(A,A) and (B,B)</td><td>(B,B) is better → <b>excess inertia</b> risk</td></tr>
+<tr><td><b>IV</b></td><td>Δ &gt; 2v<sub>A</sub> − v<sub>B</sub></td><td>only (B,B)</td><td>(B,B), fine</td></tr></table>
+<div class="box ex"><b>Numbers.</b> Take a<sub>A</sub> = 0, v<sub>A</sub> = 4, v<sub>B</sub> = 1. The cut points are v<sub>A</sub> − 2v<sub>B</sub> = 2, 2(v<sub>A</sub> − v<sub>B</sub>) = 6, 2v<sub>A</sub> − v<sub>B</sub> = 7.
+<ul><li>Δ = 1 (region I): payoffs (A,A) = 8, deviating to B alone = 1 + 1 = 2... so everyone stays on A. Only (A,A).</li>
+<li>Δ = 4 (region II): (A,A) = 8, (B,B) = 4 + 2 = 6. Both are Nash (a lone switcher from (A,A) gets 4 + 1 = 5 &lt; 8; a lone switcher from (B,B) gets 4 &lt; 6). But (A,A) is better.</li>
+<li>Δ = 6.5 (region III): (A,A) = 8, (B,B) = 6.5 + 2 = 8.5. Both Nash, (B,B) is better.</li>
+<li>Δ = 8 (region IV): a lone switcher from (A,A) gets 8 + 1 = 9 &gt; 8, so (A,A) breaks. Only (B,B).</li></ul>
+I ran this table in code too, and the thresholds match.</div>
+<h3>10.6 The two coordination failures (slides 65–67)</h3>
+<div class="box warn"><b>Excess inertia (region III).</b> Everyone would be better off on the new good B, but both stay on A. Reason: switching alone is risky. If I move and you don't, I'm stranded on a tiny network. So neither starts the switch "for fear of being left behind".</div>
+<div class="box warn"><b>Excess momentum (region II).</b> Everyone would be better off staying on A, but both jump to B. Reason: each fears being stranded alone with the old good if the other leaves, so both switch even though staying was better for both.</div>
+<p>In regions II and III the game has multiple equilibria and <b>nothing guarantees</b> the players will land on the Pareto-better one. <b>Summary:</b> because of the coordination problem among consumers, there may be excess inertia <i>or</i> excess momentum in adopting a network good.</p>
+</section>
+<section id="s11">
+<h2>11. Strategies for network goods: what firms do</h2>
+<p>Now the supply side (slides 68–72). Three questions: how do firms choose whether to compete <b>for the market</b> (winner takes all) or <b>in the market</b> (share it)? How do they handle compatibility? Why is it hard for governments to step in?</p>
+<h3>11.1 Compatibility and standards</h3>
+<ul><li><b>Compatibility</b> is achieved by <b>standardization</b> (firms make the same, compatible good).</li>
+<li><b>Pre-market standardization</b> is more likely as an equilibrium when the parties are <b>fairly symmetric</b> and have no strong preference for one particular good.</li>
+<li>A <b>standards war</b> is more likely when the parties have <b>strong and diverging</b> preferences for their own good.</li>
+<li>Consumers and producers may disagree on standardization: consumers <b>don't see the full cost</b> of standardizing, and firms <b>can't capture all the benefit</b> of it.</li></ul>
+<h3>11.2 Entry deterrence (slide 70)</h3>
+<p>With two possible competing networks, an incumbent can keep an entrant out if <b>all three</b> hold:</p>
+<ol><li>network effects are <b>strong enough</b>,</li><li>the goods are <b>incompatible enough</b>,</li><li>the incumbent built a <b>large enough installed base</b>.</li></ol>
+<h3>11.3 A superior entrant: compatible or not? (slide 71)</h3>
+<div class="box def">A firm entering with a <b>better</b> product makes it <b>incompatible</b> with the rival's old product only if <b>(gain from selling higher quality) &gt; (loss from not tapping the incumbent's installed base)</b> by a sufficient margin. Otherwise it should stay compatible and ride on the existing network.</div>
+<h3>11.4 Expectations management (slides 71–72)</h3>
+<p>Since the outcome often depends on beliefs, firms try to steer beliefs:</p>
+<table><tr><th>Tool</th><th>What it does</th></tr>
+<tr><td><b>Advertising the network size</b></td><td>"Millions already use us!" If it works, it becomes <b>self-fulfilling</b>.</td></tr>
+<tr><td><b>FUD</b> (Fear, Uncertainty, Doubt)</td><td>Spread negative info about the rival, so buyers expect it to be small.</td></tr>
+<tr><td><b>Product pre-announcement</b></td><td>Announce a product long before it exists, to freeze buyers' purchases of rival products that are on sale now.</td></tr></table>
+<div class="box warn"><b>Why public intervention is hard (slide 68 raises it).</b> The slide only states the question. The reasoning above shows the difficulty: dominance can come naturally from network effects rather than bad behaviour, the winner can't be predicted, and consumers and firms see standardization costs and benefits differently, so a regulator can't easily tell good dominance from bad.</div>
+</section>
+
+<section id="s12">
+<h2>12. Intermediaries and two-sided platforms</h2>
+<p>Most goods don't go straight from maker to final buyer. They pass through <b>intermediaries</b>, the "visible hands" of markets. The digital economy has changed how they work, especially roles 2–4.</p>
+<h3>12.1 The four roles (slides 73–75)</h3>
+<table><tr><th>Role</th><th>What it does</th><th>Example</th></tr>
+<tr><td><b>1. Dealer</b></td><td>Buys from suppliers, resells to buyers (takes inventory risk)</td><td>Amazon selling books bought from publishers</td></tr>
+<tr><td><b>2. Platform operator</b></td><td>Provides a place where buyers and sellers (or other complementary groups) interact</td><td>Amazon Marketplace</td></tr>
+<tr><td><b>3. Infomediary</b></td><td>Information gatekeeper: helps consumers find and process info on prices or on how well a product matches them</td><td>Users' reviews and ratings</td></tr>
+<tr><td><b>4. Trusted third party</b></td><td>Certifies reliability/quality of a product or seller</td><td>Reputation systems</td></tr></table>
+<svg viewBox="0 0 700 150" role="img" aria-label="Amazon roles"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0d9488"/></marker></defs><rect x="10" y="30" width="150" height="80" rx="9" fill="#eef0ff" stroke="#4f46e5" stroke-width="2"/><text x="85.0" y="58.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">1. Dealer</text><text x="85.0" y="74.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">buys books from</text><text x="85.0" y="90.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">publishers, resells</text><line x1="160" y1="70" x2="181" y2="70" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><rect x="183" y="30" width="150" height="80" rx="9" fill="#e6f7f4" stroke="#0d9488" stroke-width="2"/><text x="258.0" y="58.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">2. Platform</text><text x="258.0" y="74.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">Marketplace: third-party</text><text x="258.0" y="90.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">sellers meet customers</text><line x1="333" y1="70" x2="354" y2="70" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><rect x="356" y="30" width="150" height="80" rx="9" fill="#fff6e5" stroke="#d97706" stroke-width="2"/><text x="431.0" y="58.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">3. Infomediary</text><text x="431.0" y="74.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">users review</text><text x="431.0" y="90.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">and rate products</text><line x1="506" y1="70" x2="527" y2="70" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><rect x="529" y="30" width="150" height="80" rx="9" fill="#ffecef" stroke="#e11d48" stroke-width="2"/><text x="604.0" y="58.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">4. Trusted third party</text><text x="604.0" y="74.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">reputation system</text><text x="604.0" y="90.0" text-anchor="middle" style="font-size:12px;fill:#1d2433">(who can you trust?)</text></svg>
+<p class="cap">Amazon's journey (slide 76) walks through all four roles.</p>
+<p><b>Why use a dealer at all?</b> (slide 77) Buyers and sellers may prefer to trade via an intermediary because it <b>improves their matching opportunities</b>. Amazon began as a dealer, then added a platform where third-party sellers trade with Amazon's customers.</p>
+<h3>12.2 Two-sided platforms</h3>
+<div class="box def"><b>Two-sided platform:</b> two groups interact through an intermediary, and each group prefers a <b>larger pool of partners</b>. This creates <b>indirect network effects</b>: agents in one group are better off when the <b>other</b> group grows.</div>
+<svg viewBox="0 0 640 240" role="img" aria-label="Two-sided platform"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0d9488"/></marker></defs><rect x="20" y="80" width="160" height="70" rx="9" fill="#eef0ff" stroke="#4f46e5" stroke-width="2"/><text x="100.0" y="103.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">Group 1</text><text x="100.0" y="119.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">e.g. cardholders,</text><text x="100.0" y="135.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">shoppers, users</text><rect x="460" y="80" width="160" height="70" rx="9" fill="#e6f7f4" stroke="#0d9488" stroke-width="2"/><text x="540.0" y="103.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">Group 2</text><text x="540.0" y="119.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">e.g. merchants,</text><text x="540.0" y="135.0" text-anchor="middle" style="font-size:13px;fill:#1d2433">retailers, developers</text><rect x="235" y="75" width="170" height="80" rx="9" fill="#fff6e5" stroke="#d97706" stroke-width="2"/><text x="320.0" y="111.0" text-anchor="middle" style="font-size:14px;fill:#1d2433">PLATFORM</text><text x="320.0" y="127.0" text-anchor="middle" style="font-size:14px;fill:#1d2433">(intermediary)</text><line x1="180" y1="105" x2="233" y2="105" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="233" y1="125" x2="182" y2="125" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="405" y1="105" x2="458" y2="105" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><line x1="458" y1="125" x2="407" y2="125" stroke="#4f46e5" stroke-width="2" marker-end="url(#ah)"/><path d="M100 78 Q320 -5 540 78" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#ahr)"/><path d="M540 152 Q320 235 100 152" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#ahr)"/><text x="320" y="36" text-anchor="middle" style="font-size:12px;fill:#b0123a;">more Group 2 → Group 1 is better off</text><text x="320" y="214" text-anchor="middle" style="font-size:12px;fill:#b0123a;">more Group 1 → Group 2 is better off</text></svg>
+<p><b>Examples (slide 78):</b> credit-card payment systems (cardholders ↔ merchants), operating systems (users ↔ developers), video-game consoles (players ↔ game makers), shopping malls (shoppers ↔ shops), dating apps.</p>
+<div class="box ex"><b>Extras from the lecture summary, not on the slides.</b> Because each side needs the other, launching a platform is a "chicken-and-egg" problem. A common answer is to charge a low price (or pay) one side and recover the money from the other. Also the summary links this to keyword-search auctions and matching markets. That is a useful connection to earlier weeks, but it's not covered in the slides, so treat it as background.</div>
+</section>
+
+<section id="s13">
+<h2>13. Formula sheet</h2>
+<table>
+<tr><th>What</th><th>Formula</th></tr>
+<tr><td>Utility of a network good</td><td>U = a + f(n<sup>e</sup>), f(0) = 0, f′ &gt; 0</td></tr>
+<tr><td>Heterogeneous network benefit</td><td>u(θ) = a + θ v n<sup>e</sup></td></tr>
+<tr><td>Indifferent type</td><td>θ̂ = (p − a)/(v n<sup>e</sup>)</td></tr>
+<tr><td>Demand</td><td>n = 1 − θ̂</td></tr>
+<tr><td>Inverse demand</td><td>p(n, n<sup>e</sup>) = a + v n<sup>e</sup> (1 − n)</td></tr>
+<tr><td>Fulfilled expectations</td><td>p(n, n) = a + v n (1 − n), max a + v/4 at n = ½</td></tr>
+<tr><td>Equilibrium sizes</td><td>n<sub>0</sub> = 0; n<sub>1,2</sub> = ½ ∓ √(¼ − (p − a)/v)</td></tr>
+<tr><td>Stability</td><td>n<sub>0</sub> stable, n<sub>1</sub> unstable (critical mass), n<sub>2</sub> stable</td></tr>
+<tr><td>Competitive market</td><td>c ≤ a ⇒ n = 1; c &gt; a ⇒ n = n<sub>2</sub>(c)</td></tr>
+<tr><td>Welfare</td><td>W(n) = (a − c) n + v n² − (v/2) n³; optimum n = 1</td></tr>
+<tr><td>Lock-in thresholds</td><td>Δ<sub>A</sub> = −(θ<sub>A</sub> − θ<sub>B</sub>)/v &lt; 0 &lt; Δ<sub>B</sub> = (μ<sub>B</sub> − μ<sub>A</sub>)/v</td></tr>
+<tr><td>(A,A) Nash</td><td>Δ ≤ 2v<sub>A</sub> − v<sub>B</sub></td></tr>
+<tr><td>(B,B) Nash</td><td>Δ ≥ v<sub>A</sub> − 2v<sub>B</sub></td></tr>
+<tr><td>(B,B) Pareto-better</td><td>Δ &gt; 2(v<sub>A</sub> − v<sub>B</sub>)</td></tr>
+<tr><td>Mismatched outcome</td><td>never Nash (would need v<sub>A</sub> + v<sub>B</sub> ≤ 0)</td></tr>
+</table>
+<h3>Exam flow: how to solve a typical question</h3>
+<ol><li><b>One good, find equilibria:</b> write p(n,n) → set equal to price → quadratic → n<sub>1</sub>, n<sub>2</sub>, plus n<sub>0</sub> = 0 → label stability.</li>
+<li><b>Welfare:</b> integrate utility over θ ∈ [1 − n, 1], subtract n·c, differentiate, compare W(1) to W(n<sub>2</sub>).</li>
+<li><b>Language game:</b> write each group's payoff in each candidate profile, check <i>one</i> deviating person, collect the inequalities.</li>
+<li><b>Two goods, coordination:</b> compute Δ, compare to the three cut-offs, name the region.</li>
+<li><b>Lock-in:</b> find Δ<sub>A</sub>, Δ<sub>B</sub>, describe the three regions, state the six properties.</li></ol>
+</section>
+
+<section id="s14">
+<h2>14. Where the lecture summary differs from the slides</h2>
+<ul>
+<li><b>Welfare maximum.</b> The summary only checks W′(1) &gt; 0 and concludes n = 1. As shown in section 6, W can dip first, so you also have to compare with n = 0 (W(1) &gt; 0 = W(0)). The conclusion is the same.</li>
+<li><b>Region numbering.</b> The summary's diagram puts the regions in a different order. I follow the slide's regions I to IV (table in section 10.5). The conditions are identical.</li>
+<li><b>Language Part 3 and 4.</b> The slides only write the condition for the learners (C<sub>A</sub> ≤ 400 or C<sub>B</sub> ≤ 600). The summary adds the check for the non-learners; I included it.</li>
+<li><b>Extra topics only in the summary:</b> a discussion of antitrust, "compatibility intensifies price competition", subsidising one side of a platform, and keyword auctions/Gale-Shapley. None of these are on the slides, so I treated them as background only (section 11 and 12).</li>
+<li><b>Under-provision needs c &gt; a.</b> The summary states it generally. With c ≤ a, everyone adopts anyway (slide 37).</li>
+<li><b>Notation.</b> The slides use n and v, the summary uses N and V. Same objects.</li></ul>
+</section>
+
+<section id="s15">
+<h2>15. Practice questions (click to see answers)</h2>
+<details><summary>Q1. One good with a = 2, v = 6, c = 3. Find all equilibria and label stability.</summary>
+<p>(c − a)/v = 1/6. Root: √(1 − 4/6) = √(1/3) ≈ 0.577. So n<sub>1</sub> = (1 − 0.577)/2 ≈ <b>0.211</b>, n<sub>2</sub> = (1 + 0.577)/2 ≈ <b>0.789</b>, and n<sub>0</sub> = 0. Check c &lt; a + v/4 = 3.5 ✓ and c &gt; a ✓. Stable: 0 and 0.789. Unstable (critical mass): 0.211.</p></details>
+<details><summary>Q2. In Q1, what is the highest price at which any positive adoption is an equilibrium?</summary>
+<p>The top of the hill: a + v/4 = 2 + 1.5 = <b>3.5</b>. At exactly 3.5 there is a single positive equilibrium n = ½.</p></details>
+<details><summary>Q3. For Q1, compare market welfare to the best possible welfare.</summary>
+<p>W(n) = (a − c)n + vn² − (v/2)n³ = −n + 6n² − 3n³. W(0.789) ≈ −0.789 + 3.735 − 1.474 ≈ <b>1.47</b>. W(1) = −1 + 6 − 3 = <b>2</b>. So the market loses about 0.53 because it stops short of full adoption (the externality).</p></details>
+<details><summary>Q4. Language game with C<sub>A</sub> = 300, C<sub>B</sub> = 500 (600 A's, 400 B's). Which equilibria exist, and which is efficient?</summary>
+<p>"Nobody learns" needs C<sub>A</sub> ≥ 400, so it fails. "A's learn B" needs C<sub>A</sub> ≤ 400 ✓ (equilibrium). "B's learn A" needs C<sub>B</sub> ≤ 600 ✓ (equilibrium). So there are <b>two</b> asymmetric equilibria. Efficiency: A learning is efficient if C<sub>A</sub> ≤ 800 ✓ and C<sub>A</sub> ≤ (2/3)C<sub>B</sub> = 333.3 ✓ (300 ≤ 333). Cost check: 600·300 = 180,000 vs 400·500 = 200,000, so the A-learns outcome is cheaper. The <b>efficient</b> equilibrium is the one where A's learn B.</p></details>
+<details><summary>Q5. Three groups (600 A, 200 B, 200 C). For c = 500, 700 and 900, which of "nobody learns" and "B and C learn A" are equilibria?</summary>
+<p>"Nobody learns" needs c ≥ 600. "B and C learn A" needs c ≤ 800.<br>c = 500: only "B and C learn A". c = 700: <b>both</b>. c = 900: only "nobody learns".</p></details>
+<details><summary>Q6. Coordination game with a<sub>A</sub> = 0, v<sub>A</sub> = 4, v<sub>B</sub> = 1 and Δ = 5. Which equilibria? Any failure risk?</summary>
+<p>Cut-offs: v<sub>A</sub> − 2v<sub>B</sub> = 2, 2(v<sub>A</sub> − v<sub>B</sub>) = 6, 2v<sub>A</sub> − v<sub>B</sub> = 7. Δ = 5 is between 2 and 6 → region II. Both (A,A) and (B,B) are Nash, and (A,A) pays 8 against 7 for (B,B) (5 + 2). So there's an <b>excess momentum</b> risk: both might rush to B.</p></details>
+<details><summary>Q7. Same game with Δ = 6.5. Region and risk?</summary>
+<p>Between 6 and 7 → region III. (A,A) = 8, (B,B) = 8.5. Both are Nash and (B,B) is better, so <b>excess inertia</b> risk: both stay on A.</p></details>
+<details><summary>Q8. Prove that (A, B) can't be a Nash equilibrium in the coordination game.</summary>
+<p>Player 1 (on A) must not want B. If she switches she joins player 2 on B and gets a<sub>B</sub> + 2v<sub>B</sub>, so she needs a<sub>A</sub> + v<sub>A</sub> ≥ a<sub>B</sub> + 2v<sub>B</sub> ⇒ Δ ≤ v<sub>A</sub> − 2v<sub>B</sub>. Player 2 (on B) must not want A: a<sub>B</sub> + v<sub>B</sub> ≥ a<sub>A</sub> + 2v<sub>A</sub> ⇒ Δ ≥ 2v<sub>A</sub> − v<sub>B</sub>. Combine: 2v<sub>A</sub> − v<sub>B</sub> ≤ v<sub>A</sub> − 2v<sub>B</sub> ⇒ v<sub>A</sub> + v<sub>B</sub> ≤ 0. Impossible. ∎</p></details>
+<details><summary>Q9. Lock-in model with Δ<sub>A</sub> = −2 and Δ<sub>B</sub> = 2, starting at δ = 0, fair-coin middle. Chance that A takes the market? And from δ = 1?</summary>
+<p>Lock-in happens at δ = +3 or −3. From δ<sub>0</sub>: P(A) = (δ<sub>0</sub> + 3)/6. From 0: <b>1/2</b>. From 1: 4/6 = <b>2/3</b>. (Gambler's-ruin extension, beyond the slides. The slide only says a barrier is hit with probability 1.)</p></details>
+<details><summary>Q10. Without network effects, r(x) = 9 − 8x and p* = 4. Find x* and welfare.</summary>
+<p>9 − 8x* = 4 ⇒ x* = 5/8. Welfare = ∫<sub>0</sub><sup>5/8</sup> (5 − 8x)dx = 5·(5/8) − 4·(5/8)² = 3.125 − 1.5625 = <b>1.5625</b>.</p></details>
+<details><summary>Q11. Match the example to the type: iPhone apps, a fax machine, Zoom calls, PlayStation games.</summary>
+<p>iPhone apps → <b>indirect</b> (system market). Fax → <b>direct</b>. Zoom → <b>direct</b> (more people to call). PlayStation games → <b>indirect</b> (system market).</p></details>
+<details><summary>Q12. Why can a worse technology win the market? Use the model.</summary>
+<p>In the random walk with absorbing barriers, the winner is set by the early random sequence of fans, not by quality. Once δ crosses a barrier everyone adopts the leader and the other good can't recover. So the winner "needs not be the one with the longer-term higher payoff".</p></details>
+</section>
+
+<section id="s16">
+<h2>16. Key takeaways</h2>
+<ul><li>Network effect = my payoff rises with other users. Direct (talking) or indirect (apps).</li>
+<li>Without it, the market picks the socially best quantity. With it, three equilibria can appear: 0 (stable), n<sub>1</sub> (unstable critical mass), n<sub>2</sub> (stable). Beliefs decide which.</li>
+<li>The market <b>under-provides</b> because buyers ignore the benefit they give others.</li>
+<li>With rival incompatible goods: <b>one winner</b>, <b>path-dependent</b>, <b>unpredictable</b>, maybe <b>inferior</b>.</li>
+<li>With two strategic users: matched outcomes only, and in the middle regions you can get <b>excess inertia</b> or <b>excess momentum</b>.</li>
+<li>Firms fight with standards, installed base and <b>expectation tricks</b> (ads, FUD, pre-announcements).</li>
+<li>Intermediaries play four roles. Two-sided platforms live off cross-side network effects.</li></ul>
+</section>
+</main></body></html>
