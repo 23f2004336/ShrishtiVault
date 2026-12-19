@@ -136,5 +136,11 @@
       "title": "llm week 8 data pipelines and design choices",
       "path": "notes/llm/llm-week-8-data-pipelines-and-design-choices.html"
     }
+  ],
+  "SPG": [
+    {
+      "title": "spg complete notes",
+      "path": "notes/spg/spg-complete-notes.html"
+    }
   ]
 }
